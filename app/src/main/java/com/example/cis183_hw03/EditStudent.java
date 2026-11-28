@@ -6,7 +6,6 @@ package com.example.cis183_hw03;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Adapter;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -97,8 +96,10 @@ public class EditStudent extends AppCompatActivity {
             //Convert the other way: Integer.parse(); Double.parseDouble()
             et_j_eName.setText(s.getEmail());
             et_j_uName.setText(s.getuName());
-            sp_j_major.setSelection(s.getMajor());
+            //Account for Zero-based spinner index
+            sp_j_major.setSelection(s.getMajor() - 1);
             et_j_uName.setEnabled(false);
+            btn_j_push.setText("Update");
         }
         else
         {
@@ -106,6 +107,7 @@ public class EditStudent extends AppCompatActivity {
             tv_j_modeBanner.setText("ADD STUDENT MODE");
             et_j_uName.setEnabled(true);
             Student s = new Student();
+            btn_j_push.setText("Add");
         }
     }
     private void setButtonEvents()

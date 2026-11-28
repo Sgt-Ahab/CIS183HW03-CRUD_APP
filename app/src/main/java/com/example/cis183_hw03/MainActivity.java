@@ -2,7 +2,6 @@
 //Date: 11/26/26 - Thanksgiving!! TURKEY DAY
 //Desc: Main activity, manages the list + buttons to add + update + details
 package com.example.cis183_hw03;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -17,8 +16,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
-import java.util.List;
-
 public class MainActivity extends AppCompatActivity {
     Button btn_j_addStudent;
     Button btn_j_addMajor;

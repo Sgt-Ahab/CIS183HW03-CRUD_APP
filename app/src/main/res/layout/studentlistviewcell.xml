@@ -9,31 +9,36 @@
         android:id="@+id/tv_v_cell_fname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="52dp"
+        android:layout_marginStart="56dp"
         android:text="TextView"
         android:textSize="36sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBaseline_toBaselineOf="@+id/tv_v_cell_lname"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/tv_v_cell_uname"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_width="366dp"
+        android:layout_height="51dp"
         android:text="TextView"
-        android:textSize="36sp"
-        app:layout_constraintStart_toStartOf="@+id/tv_v_cell_lname"
-        app:layout_constraintTop_toBottomOf="@+id/tv_v_cell_lname" />
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_cell_fname"
+        app:layout_constraintVertical_bias="0.0" />
 
     <TextView
         android:id="@+id/tv_v_cell_lname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:text="TextView"
         android:textSize="36sp"
-        app:layout_constraintStart_toStartOf="@+id/tv_v_cell_fname"
-        app:layout_constraintTop_toBottomOf="@+id/tv_v_cell_fname" />
+        app:layout_constraintBottom_toTopOf="@+id/tv_v_cell_uname"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.213"
+        app:layout_constraintStart_toEndOf="@+id/tv_v_cell_fname"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.66" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

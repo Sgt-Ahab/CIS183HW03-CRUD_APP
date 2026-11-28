@@ -1,8 +1,9 @@
 //Name: David Sargent
 //Date: 11/26/26 - Thanksgiving!! TURKEY DAY
 //Desc: Database Helper, manages our DB tables + Queries
-//MAKE SURE YOU FORMULATE EMAIL + UNAME FUNCTIONS FOR WRITES ON DB
-//CHECKBOX WHEN DONE ----> []
+//MAKE SURE YOU FORMULATE EMAIL + UNAME FUNCTIONS FOR WRITES ON DB <- Within the for-loop;
+//User enters own uname & email!
+//CHECKBOX WHEN DONE ----> [X]
 package com.example.cis183_hw03;
 
 import android.content.Context;
@@ -332,5 +333,58 @@ public class DatabaseHelper extends SQLiteOpenHelper
         db.execSQL(insertMajor + m.getmName() + SQLSpace + m.getmPref() + endSQL);
         db.close();
     }
-
+    public ArrayList<Student> searchDataBase(String fname, String lname ,String uName, int mId, Double minGPA, Double maxGPA)
+    {
+        //SQL call using checks if empty to expand the dynamic SQL
+        String searchCommand = "SELECT * FROM " + students_table_name + " WHERE 1=1";
+        if(fname != null && !fname.trim().isEmpty())
+        {
+            searchCommand += " AND LOWER(fname) LIKE '%" + fname.trim().toLowerCase() + "%'";
+        }
+        if( lname != null && !lname.trim().isEmpty())
+        {
+            searchCommand += " AND LOWER(lname) LIKE '%" + lname.trim().toLowerCase() + "%'";
+        }
+        if(uName != null && !uName.trim().isEmpty())
+        {
+            searchCommand += " AND LOWER(uname) LIKE '%" + uName.trim().toLowerCase() + "%'";
+        }
+        if(mId > 0)
+        {
+            searchCommand += " AND majorId = " + mId;
+        }
+        if(minGPA != null)
+        {
+            searchCommand += " AND gpa >= " + minGPA;
+        }
+        if(maxGPA != null)
+        {
+            searchCommand += " AND gpa <= " + maxGPA;
+        }
+        searchCommand += ";";
+        Log.d("Search Command Print", searchCommand);
+        ArrayList<Student> searchResult = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery(searchCommand, null);
+        if(c.moveToFirst())
+        {
+            //Parse the cursor
+            do
+            {
+                Student s = new Student();
+                s.setuName(c.getString(0));
+                s.setfName(c.getString(1));
+                s.setlName(c.getString(2));
+                s.setEmail(c.getString(3));
+                s.setAge(c.getInt(4));
+                s.setGPA(c.getDouble(5));
+                s.setMajor(c.getInt(6));
+                searchResult.add(s);
+            }
+            while(c.moveToNext());
+        }
+        c.close();
+        db.close();
+        return searchResult;
+    }
 }
