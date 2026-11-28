@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Project3RedBTN">
+        <item name="android:layout_width">159dp</item>
+        <item name="android:layout_height">51dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">123dp</item>
+        <item name="android:backgroundTint">#B82B2B</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">#FBEBEB</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
