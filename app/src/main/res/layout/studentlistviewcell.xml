@@ -9,8 +9,9 @@
         android:id="@+id/tv_v_cell_fname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="56dp"
+        android:layout_marginStart="60dp"
         android:text="TextView"
+        android:textAlignment="textEnd"
         android:textSize="36sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_v_cell_lname"
         app:layout_constraintStart_toStartOf="parent" />
@@ -33,12 +34,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="TextView"
+        android:textAlignment="textStart"
         android:textSize="36sp"
         app:layout_constraintBottom_toTopOf="@+id/tv_v_cell_uname"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.213"
+        app:layout_constraintHorizontal_bias="0.122"
         app:layout_constraintStart_toEndOf="@+id/tv_v_cell_fname"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.66" />
+        app:layout_constraintVertical_bias="0.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
